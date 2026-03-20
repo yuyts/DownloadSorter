@@ -1,34 +1,34 @@
 # Download Manager
 
-毎晩ダウンロードフォルダのファイルを自動で整理するツールです。
+A tool that automatically organizes the files in your Downloads folder every night.
 
-## 概要
-Google Chromeなどのブラウザから保存されたファイル（デフォルトは `C:\Users\yusuk\Downloads`）について、設定された時間（デフォルトは24時間）が経過したものを、拡張子に応じて自動的に仕分け・サブフォルダへ移動します。
+## Overview
+Files downloaded from browsers (e.g., Google Chrome) are automatically sorted and moved into specific subfolders based on their extensions after a set period of time (default is 24 hours).
 
-## ファイル構成
-- `main.py` : 整理を実行するメインプログラムです。
-- `config.json` : 分類ルールや設定事項を管理するファイルです。
-- `setup_task.bat` : Windowsタスクスケジューラに毎日の自動実行を登録するためのファイルです。
-- `cancel_task.bat` : 登録した自動実行を取り消す（キャンセルする）ためのファイルです。
-- `logs/` : 実行履歴が保存されます。
+## File Structure
+- `main.py` : The main script that performs the file organization.
+- `config.json` : Manages the classification rules and settings.
+- `setup_task.bat` : A batch file to register daily automatic execution to Windows Task Scheduler.
+- `cancel_task.bat` : A batch file to cancel (remove) the scheduled task.
+- `logs/` : Directory where execution logs are stored.
 
-## 使い方
+## How to Use
 
-### 1. 動作の確認
-まずは現在ダウンロードフォルダに入っているものでテスト起動する場合、コマンドプロンプトで以下のコマンドを実行するか、手動で `main.py` を実行してください。
+### 1. Manual Execution & Testing
+If you want to test the tool with the files currently in your Downloads folder, run the following command in Command Prompt or run `main.py` manually.
 
 ```bash
 python main.py
 ```
-> ※ `config.json` で `delay_hours` (遅延時間) を 0 にすると、ダウンロード直後のファイルもすぐに整理対象になります。
+> *Note: If you change `delay_hours` to 0 in `config.json`, newly downloaded files will become targets for organization immediately.
 
-### 2. ルールのカスタマイズ
-`config.json` を開いてお好みにカスタマイズしてください。
-- `delay_hours` : ダウンロードから何時間経過したら移動対象にするかを設定します。
-- `extensions_mapping` : 「フォルダ名」と「拡張子のリスト」が記載されています。新しく追加したい拡張子があればここに追記します。
+### 2. Rule Customization
+Open `config.json` to customize the behavior to your liking.
+- `delay_hours` : Sets how many hours must pass after a file's download time before it becomes a target for moving.
+- `extensions_mapping` : Lists the "Folder Name" and its corresponding "list of extensions". If you want to add a new extension, append it here.
 
-### 3. 自動実行（タスクスケジューラ）の登録・解除
-- **自動実行を開始する**: `setup_task.bat` を実行します。「毎日深夜の3時」に自動で整理が行われるようになります。
-- **自動実行を解除する**: `cancel_task.bat` を実行します。毎晩の自動整理がストップします。
+### 3. Registering / Canceling Automatic Execution (Task Scheduler)
+- **Start automatic execution**: Run `setup_task.bat`. The tool will automatically run every day at 03:00 AM.
+- **Stop automatic execution**: Run `cancel_task.bat`. The nightly scheduled task will be removed.
 
-> （必要に応じて）実行時間を変更したい場合は、「タスクスケジューラ」アプリを開き、「DownloadManager」を検索して「トリガー」タブから時刻を変更してください。
+> If you wish to change the execution time (if needed), open the "Task Scheduler" app on Windows, find "DownloadManager", and change the time from the "Triggers" tab.
