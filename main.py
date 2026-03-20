@@ -57,12 +57,11 @@ def main():
     if not config:
         return
     
-    # ダウンロードフォルダのパス取得（必要に応じて環境変数を使用）
-    source_folder = config.get("source_folder")
-    if "yusuk" not in source_folder: # 安全のためのフォールバック
-        source_folder = os.path.expanduser("~/Downloads")
+    # ダウンロードフォルダのパス取得（"~" を各ユーザーのホームディレクトリに自動変換）
+    raw_source = config.get("source_folder", "~/Downloads")
+    source_folder = os.path.expanduser(raw_source)
         
-    if not source_folder or not os.path.exists(source_folder):
+    if not os.path.exists(source_folder):
         logging.error(f"Source folder not found: {source_folder}")
         return
         
